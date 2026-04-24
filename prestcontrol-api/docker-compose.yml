@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  prestcontrol-api:
+    image: node:18-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "5001:5001"
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=prestcontrol_prestcontrol
+      - DB_PORT=5432
+      - DB_NAME=prestcontrol
+      - DB_USER=postgres
+      - DB_PASSWORD=90854bf830a792886458
+      - CORS_ORIGIN=http://localhost:8000,http://31.97.83.191:8888,http://prestcontrol.srmobic.com
+    command: sh -c "npm install && npm start"
+    networks:
+      - easypanel
+    restart: unless-stopped
+
+networks:
+  easypanel:
+    external: true
